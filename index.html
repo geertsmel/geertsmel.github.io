@@ -94,7 +94,7 @@
     </style>
 </head>
 <body>
-    <div id="time">
+    <div id="choix">
         <label for="time">Le sprint a commencé à :</label>
         <select name="time" id="time">
             <option value="0">xh00</option>
@@ -118,6 +118,9 @@
     <script>
         var inc = 1000;
         var time_start=0;
+        const select = document.getElementById("time");
+        const setMinute = document.getElementById("setMinute");
+        const log = document.getElementById("log");
 
 clock();
 
@@ -162,7 +165,7 @@ function message(){
 }
 
 function changeHorloge(){
-    let time_minute = time.children[1].value;
+    let time_minute = Number(select.value);
     time_start = time_minute;
     const clock_image = document.querySelector(".clock");
     //console.log(time_minute);
